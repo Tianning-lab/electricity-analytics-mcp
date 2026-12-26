@@ -1,0 +1,46 @@
+{
+  "electricity_research_coverage": {
+    "path": "/research-coverage",
+    "method": "GET"
+  },
+  "power_data_catalog": {
+    "path": "/data-catalog",
+    "method": "GET"
+  },
+  "inspect_electricity_freshness": {
+    "path": "/freshness",
+    "method": "GET"
+  },
+  "discover_refreshable_electricity_series": {
+    "path": "/datasets",
+    "method": "GET"
+  },
+  "compare_industrial_electricity_prices": {
+    "path": "/prices/compare",
+    "method": "POST"
+  },
+  "evaluate_electricity_savings_scenario": {
+    "path": "/scenario",
+    "method": "POST"
+  },
+  "compare_us_or_eu_dataset_prices": {
+    "path": "/dataset-prices/compare",
+    "method": "POST"
+  },
+  "inspect_us_power_state_context": {
+    "path": "/us/state-context",
+    "method": "POST"
+  },
+  "inspect_generation_queue_profile": {
+    "path": "/us/queue-profile",
+    "method": "POST"
+  },
+  "query_electricity_price_history": {
+    "path": "/prices/history",
+    "method": "POST"
+  },
+  "analytics_capabilities": {
+    "path": "/catalog",
+    "method": "GET"
+  }
+}
