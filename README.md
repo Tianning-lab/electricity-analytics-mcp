@@ -51,6 +51,14 @@ All HTTP paths below are relative to `/electricity`.
 
 `analytics_capabilities` is an additional free MCP tool describing all operations. Exact tool argument schemas are in [tools.json](tools.json). [HTTP documentation](https://api.nwc-advisory.com/electricity/docs) and [OpenAPI](https://api.nwc-advisory.com/electricity/openapi.json).
 
+Import [postman.collection.json](postman.collection.json) for all 10 HTTP operations. Free metadata calls use the direct origin; data calls use your `rapidApiKey` variable through RapidAPI. The published collection contains no keys.
+
+## Pay with USDC over x402
+
+All six POST data operations also accept **0.01 USDC on Base** through `https://api.nwc-advisory.com/agent-payments/electricity` followed by the same operation path. For example, POST `/prices/history` with the inner request object above. An x402 client handles the HTTP 402 quote and payment authorization. Confirm the network, recipient and 0.01 USDC amount before paying. The receiver is `0x702De5cee7c252186Dc4272400DEa7E809B98Ecb`; Base chain ID is 8453. Metadata remains free at the direct `/electricity` origin.
+
+Find the six resources through Coinbase [Agentic Market](https://agentic.market) or its merchant discovery API. The Official MCP Registry also publishes `com.nwc-advisory.api/electricity-analytics`. Listings and setup test transactions do not imply customer adoption.
+
 ## Interpretation and sources
 
 US EIA prices are annual USD/MWh; European Eurostat prices are semester EUR/MWh with explicit consumption bands and tax bases. No FX conversion or mixed-period ranking is implied. Retrieval freshness does not mean real-time market prices. Original YTD and queue snapshots retain their own vintages; only refreshable series update automatically. Savings are assumptions, not guarantees. Generation/storage queue evidence does not predict data-centre load connection times.

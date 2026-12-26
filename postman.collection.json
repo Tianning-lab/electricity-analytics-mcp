@@ -1,0 +1,370 @@
+{
+  "info": {
+    "name": "NWCA US and European Electricity Analytics",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Historical US/EU industrial electricity prices, source freshness, savings scenarios and generator queue evidence. USD 0.01 per successful data request; discovery metadata free. No real-time quotes, FX conversion or load-connection forecasts."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.nwc-advisory.com"
+    },
+    {
+      "key": "rapidApiUrl",
+      "value": "https://us-and-european-electricity-analytics.p.rapidapi.com"
+    },
+    {
+      "key": "rapidApiKey",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Electricity research coverage",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/electricity/research-coverage",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "electricity",
+            "research-coverage"
+          ]
+        },
+        "description": "Inspect original Eurostat snapshot coverage across prices, components, generation and capacity. Frozen research snapshot; not current grid capacity availability.",
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "Compare industrial electricity prices",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-RapidAPI-Key",
+            "value": "{{rapidApiKey}}"
+          },
+          {
+            "key": "X-RapidAPI-Host",
+            "value": "us-and-european-electricity-analytics.p.rapidapi.com"
+          }
+        ],
+        "url": {
+          "raw": "{{rapidApiUrl}}/electricity/prices/compare",
+          "host": [
+            "{{rapidApiUrl}}"
+          ],
+          "path": [
+            "electricity",
+            "prices",
+            "compare"
+          ]
+        },
+        "description": "Compare historical delivered electricity prices across selected European geographies using the same period, consumption band and tax basis. National/aggregate delivered-price statistics, not bidding-zone spot prices. ",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"geographies\": [\n    \"DE\",\n    \"FR\"\n  ],\n  \"consumption_band\": \"MWH2000-19999\",\n  \"tax_basis\": \"X_VAT\",\n  \"period\": \"2026-S1\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Evaluate electricity savings scenario",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-RapidAPI-Key",
+            "value": "{{rapidApiKey}}"
+          },
+          {
+            "key": "X-RapidAPI-Host",
+            "value": "us-and-european-electricity-analytics.p.rapidapi.com"
+          }
+        ],
+        "url": {
+          "raw": "{{rapidApiUrl}}/electricity/scenario",
+          "host": [
+            "{{rapidApiUrl}}"
+          ],
+          "path": [
+            "electricity",
+            "scenario"
+          ]
+        },
+        "description": "Calculate annual cost, assumed saving, net saving after annual fee and break-even MWh using a historical observed tariff. Explicit caller scenario, not measured efficiency or guaranteed savings. No FX or PUE inference; explicit caller assumptions.",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"geography\": \"EU27_2020\",\n  \"consumption_band\": \"MWH2000-19999\",\n  \"tax_basis\": \"X_VAT\",\n  \"period\": \"2026-S1\",\n  \"annual_consumption_mwh\": 10000.0,\n  \"saving_fraction\": 0.15,\n  \"annual_fee_eur\": 24000.0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Power data catalog",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/electricity/data-catalog",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "electricity",
+            "data-catalog"
+          ]
+        },
+        "description": "Find exact US/EU price datasets, units, period bases and geography codes. Local dated snapshots; metadata access is free.",
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "Compare us or eu dataset prices",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-RapidAPI-Key",
+            "value": "{{rapidApiKey}}"
+          },
+          {
+            "key": "X-RapidAPI-Host",
+            "value": "us-and-european-electricity-analytics.p.rapidapi.com"
+          }
+        ],
+        "url": {
+          "raw": "{{rapidApiUrl}}/electricity/dataset-prices/compare",
+          "host": [
+            "{{rapidApiUrl}}"
+          ],
+          "path": [
+            "electricity",
+            "dataset-prices",
+            "compare"
+          ]
+        },
+        "description": "Compare industrial electricity prices within a selected annual US, YTD US or semester European dataset. No cross-dataset currency or frequency normalization.",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dataset\": \"us_industrial_ytd_2026_09\",\n  \"geographies\": [\n    \"TX\",\n    \"VA\"\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Inspect us power state context",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-RapidAPI-Key",
+            "value": "{{rapidApiKey}}"
+          },
+          {
+            "key": "X-RapidAPI-Host",
+            "value": "us-and-european-electricity-analytics.p.rapidapi.com"
+          }
+        ],
+        "url": {
+          "raw": "{{rapidApiUrl}}/electricity/us/state-context",
+          "host": [
+            "{{rapidApiUrl}}"
+          ],
+          "path": [
+            "electricity",
+            "us",
+            "state-context"
+          ]
+        },
+        "description": "Inspect state industrial power cost and historical generation queue context. Generation queues are not data-centre load-connection forecasts.",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"states\": [\n    \"TX\",\n    \"CA\"\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Inspect generation queue profile",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-RapidAPI-Key",
+            "value": "{{rapidApiKey}}"
+          },
+          {
+            "key": "X-RapidAPI-Host",
+            "value": "us-and-european-electricity-analytics.p.rapidapi.com"
+          }
+        ],
+        "url": {
+          "raw": "{{rapidApiUrl}}/electricity/us/queue-profile",
+          "host": [
+            "{{rapidApiUrl}}"
+          ],
+          "path": [
+            "electricity",
+            "us",
+            "queue-profile"
+          ]
+        },
+        "description": "Read existing queue statistics by technology, region, cohort or technology-mix standardization. Preserve survivor bias, censoring and denominator definitions; no causal interpretation.",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"grouping\": \"technology\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Inspect electricity freshness",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/electricity/freshness",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "electricity",
+            "freshness"
+          ]
+        },
+        "description": "Check the last price refresh result, retrieval date, observation period and validated version before using data. A recent retrieval does not mean recent observations. Queue and legacy routes are frozen.",
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "Discover refreshable electricity series",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/electricity/datasets",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "electricity",
+            "datasets"
+          ]
+        },
+        "description": "Discover supported geography codes, periods, bands and tax bases for versioned price history. Select a single provider and compatible dimensions.",
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "Query electricity price history",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-RapidAPI-Key",
+            "value": "{{rapidApiKey}}"
+          },
+          {
+            "key": "X-RapidAPI-Host",
+            "value": "us-and-european-electricity-analytics.p.rapidapi.com"
+          }
+        ],
+        "url": {
+          "raw": "{{rapidApiUrl}}/electricity/prices/history",
+          "host": [
+            "{{rapidApiUrl}}"
+          ],
+          "path": [
+            "electricity",
+            "prices",
+            "history"
+          ]
+        },
+        "description": "Retrieve validated historical industrial prices for one US state or European geography with explicit period range, units, source provenance and missing periods. US annual USD/MWh and EU semester EUR/MWh are distinct bases. No FX conversion, interpolation or real-time quotes.",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"provider\": \"eia\",\n  \"geography\": \"TX\",\n  \"band\": \"IND\",\n  \"tax\": \"source_sector_average\",\n  \"start_period\": \"2020\",\n  \"end_period\": \"2025\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
